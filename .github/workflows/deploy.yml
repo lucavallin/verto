@@ -15,11 +15,22 @@ concurrency:
   group: "deployments"
   cancel-in-progress: true
 
+# The deployment is authenticated with VERCEL_TOKEN; GITHUB_TOKEN only needs to read the repository
+permissions:
+  contents: read
+
 jobs:
   Deploy-Production:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # `vercel build` runs `npm run build` (including prebuild) on the runner, so pin Node to
+      # match the Vercel project (22.x)
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
       - name: Pull Vercel Environment Information

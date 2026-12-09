@@ -84,11 +84,23 @@ describe("utils", () => {
 
   describe("sleep", () => {
     it("should wait for the specified amount of time", async () => {
-      const start = Date.now();
-      const ms = 100;
-      await sleep(ms);
-      const end = Date.now();
-      expect(end - start).toBeGreaterThanOrEqual(ms);
+      // Fake timers keep this deterministic: measuring with Date.now() was flaky because
+      // real timers can fire a millisecond "early" due to clock rounding.
+      jest.useFakeTimers();
+      try {
+        const ms = 100;
+        const resolved = jest.fn();
+        const promise = sleep(ms).then(resolved);
+
+        await jest.advanceTimersByTimeAsync(ms - 1);
+        expect(resolved).not.toHaveBeenCalled();
+
+        await jest.advanceTimersByTimeAsync(1);
+        await promise;
+        expect(resolved).toHaveBeenCalledTimes(1);
+      } finally {
+        jest.useRealTimers();
+      }
     });
   });
 });

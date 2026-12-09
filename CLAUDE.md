@@ -23,7 +23,7 @@ ANALYZE=true npm run build  # Build with bundle analyzer
 
 **Data Pipeline (build-time, not runtime)**
 
-The app never calls GitHub/GitLab at runtime. Instead, `npm run prebuild` runs `data/index.ts` via `ts-node`, which calls GitHub and GitLab APIs and writes `data/data.json`. This static JSON file is imported at build time via `app/data-loader.ts`. As a side effect, `data/index.ts` also prunes repositories from `config.json` that no longer meet the inclusion criteria.
+The app never calls GitHub/GitLab at runtime. Instead, `npm run prebuild` runs `data/index.ts` via `tsx`, which calls GitHub and GitLab APIs and writes `data/data.json`. This static JSON file is imported at build time via `app/data-loader.ts`. As a side effect, `data/index.ts` also prunes repositories from `config.json` that no longer meet the inclusion criteria.
 
 Data sources are defined in [config.json](config.json) as an array of `Source` objects, each with a `provider` (`"github"` or `"gitlab"`), a list of repositories, and label names used to filter issues. Adding a new project means adding its entry to `config.json` in lexicographic order, then running `prebuild`.
 

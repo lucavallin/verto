@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 import { Issue as IssueModel, Repository as RepositoryModel } from "../types";
 
 import { Octokit } from "@octokit/core";
-import {
+import type {
   Issue,
   IssueEdge,
   Label,
@@ -12,8 +12,7 @@ import {
   Repository,
   RepositoryTopic,
   RepositoryTopicEdge,
-  SearchResultItemEdge,
-  validate
+  SearchResultItemEdge
 } from "@octokit/graphql-schema";
 import { retry } from "@octokit/plugin-retry";
 import { throttling } from "@octokit/plugin-throttling";
@@ -158,6 +157,9 @@ export const getGitHubRepositories = async (
   }
   `;
 
+  // @octokit/graphql-schema only ships an ESM "import" export, so it must be loaded with a
+  // dynamic import(); a static import is compiled to require() and fails to resolve.
+  const { validate } = await import("@octokit/graphql-schema");
   const gqlQueryErrors = validate(gqlQuery);
   if (gqlQueryErrors.length > 0) {
     // if query is invalid, gqlQueryErrors will contain errors

@@ -7,7 +7,7 @@
     "start": "next start",
     "lint": "next lint --fix .",
     "prepare": "husky install",
-    "prebuild": "ts-node data/index.ts",
+    "prebuild": "tsx data/index.ts",
     "test": "jest"
   },
   "dependencies": {
@@ -16,7 +16,7 @@
     "@fortawesome/free-regular-svg-icons": "^6.7.2",
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@fortawesome/react-fontawesome": "^0.2.2",
-    "@next/bundle-analyzer": "^16.0.10",
+    "@next/bundle-analyzer": "^16.5.1",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.16",
     "@types/node": "22.13.10",
@@ -25,35 +25,34 @@
     "@vercel/analytics": "^2.0.1",
     "dayjs": "^1.11.18",
     "millify": "^6.1.0",
-    "next": "^16.0.10",
+    "next": "^16.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.1.0",
     "react-infinite-scroll-component": "^6.1.0",
     "schema-dts": "^1.1.2",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.6",
     "slugify": "^1.6.6",
-    "validator": "^13.15.22",
-    "vercel": "^53.1.1"
+    "validator": "^13.15.22"
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^15.1.7",
-    "@octokit/core": "^5.2.0",
-    "@octokit/graphql-schema": "^14.50.0",
-    "@octokit/plugin-retry": "^6.1.0",
-    "@octokit/plugin-throttling": "^8.2.0",
-    "@octokit/types": "^14.1.0",
+    "@octokit/core": "^7.0.8",
+    "@octokit/graphql-schema": "^16.0.0",
+    "@octokit/plugin-retry": "^8.1.1",
+    "@octokit/plugin-throttling": "^11.0.5",
+    "@octokit/types": "^18.0.0",
     "@types/jest": "^29.5.14",
     "@types/react-infinite-scroller": "^1.2.5",
     "@types/validator": "^13.12.2",
-    "@typescript-eslint/eslint-plugin": "^8.25.0",
-    "@typescript-eslint/parser": "^8.45.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.30.0",
     "eslint-config-next": "^15.5.4",
     "eslint-config-prettier": "^10.0.1",
     "eslint-import-resolver-typescript": "^4.3.1",
     "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-prettier": "^5.5.3",
+    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-tailwindcss": "^3.18.0",
     "eslint-plugin-unused-imports": "^4.1.4",
     "husky": "^9.1.7",
@@ -63,14 +62,19 @@
     "prettier": "^3.5.3",
     "prettier-plugin-organize-imports": "^4.1.0",
     "prettier-plugin-tailwindcss": "^0.6.14",
-    "tailwindcss": "^3.4.17",
+    "tailwindcss": "^3.4.19",
     "ts-jest": "^29.4.0",
-    "ts-node": "^10.9.2",
+    "tsx": "^4.23.15",
     "typescript": "5.8.3"
   },
   "lint-staged": {
     "*.+(js|jsx|ts|tsx|json|css|md|mdx)": [
       "eslint --fix"
     ]
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.5"
+    }
   }
 }
