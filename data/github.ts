@@ -20,14 +20,15 @@ import { throttling } from "@octokit/plugin-throttling";
 import { RequestOptions } from "@octokit/types";
 import millify from "millify";
 import slugify from "slugify";
+import { getGitHubToken } from "./env";
 
 // Maximum number of issues to retrieve per repository. Only used by GitHub currently.
 const MAX_ISSUES = 10;
 
 // Setup Octokit (GitHub API client)
 const MyOctokit = Octokit.plugin(throttling, retry);
-const octokit = new MyOctokit({
-  auth: process.env.GH_PAT,
+const octokitOptions = () => ({
+  auth: getGitHubToken(),
   throttle: {
     onRateLimit: (retryAfter: number, options: object, octokit: Octokit, retryCount: number) => {
       const { method, url } = options as RequestOptions;
@@ -56,6 +57,11 @@ const octokit = new MyOctokit({
     }
   }
 });
+
+// Created on first use, not on import: prebuild loads GH_PAT from the env files after this module
+// is imported, and a client created without a token would send unauthenticated requests
+let octokit: InstanceType<typeof MyOctokit> | undefined;
+const getOctokit = () => (octokit ??= new MyOctokit(octokitOptions()));
 
 /**
  * Searches for GitHub repositories based on the provided search criteria.
@@ -160,7 +166,7 @@ export const getGitHubRepositories = async (
     );
   }
 
-  const searchResults = await octokit.graphql<Pick<Query, "search">>({
+  const searchResults = await getOctokit().graphql<Pick<Query, "search">>({
     query: gqlQuery
   });
 

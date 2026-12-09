@@ -56,4 +56,6 @@ $ npm install
 $ npm run dev
 ```
 
+To fetch fresh data with `npm run prebuild`, set `GH_PAT` in your shell (`GH_PAT=<your token> npm run prebuild`) or in a `.env.local` (or `.env`) file at the root of the project. A variable set in the shell takes precedence over the files. Without `GH_PAT`, `prebuild` explains what is missing and leaves the included `data.json` unchanged.
+
 Good to know when you commit: the project contains a `pre-commit` hook that runs linters automatically to ensure code quality!
