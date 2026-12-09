@@ -7,7 +7,8 @@ import {
 } from "../shared";
 import { dummyRepositories } from "./test-data";
 
-jest.mock("../github");
+// Use a factory so Jest doesn't load the real module: it imports ESM-only Octokit packages.
+jest.mock("../github", () => ({ getGitHubRepositories: jest.fn() }));
 
 describe("shared", () => {
   describe("processSource", () => {
