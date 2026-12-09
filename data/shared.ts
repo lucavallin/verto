@@ -31,10 +31,7 @@ const providersSettings = {
  */
 export const processSource = async (source: Source): Promise<Repository[]> => {
   const providerSettings = providersSettings[source.provider];
-  const repos = [...new Set(source.repositories)].slice(
-    0,
-    process.env.GH_PAT == "" ? 200 : source.repositories.length
-  );
+  const repos = [...new Set(source.repositories)];
   const chunks = chunkArray(repos, REPOS_PER_REQUEST);
 
   const repositories = [];

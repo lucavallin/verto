@@ -48,9 +48,17 @@ describe("utils", () => {
         ],
         repositories: [],
       };
-      await writeDataFile(data);
-      const fileContent = await fs.readFile("data/data.json", "utf-8");
-      expect(JSON.parse(fileContent)).toEqual(data);
+      // Don't overwrite the committed data/data.json when running the tests
+      const writeFile = jest.spyOn(fs, "writeFile").mockResolvedValue();
+      try {
+        await writeDataFile(data);
+        expect(writeFile).toHaveBeenCalledTimes(1);
+        const [filePath, content] = writeFile.mock.calls[0];
+        expect(filePath).toBe("data/data.json");
+        expect(JSON.parse(content as string)).toEqual(data);
+      } finally {
+        writeFile.mockRestore();
+      }
     });
   });
 

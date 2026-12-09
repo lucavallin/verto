@@ -17,7 +17,7 @@ ANALYZE=true npm run build  # Build with bundle analyzer
 
 ## Environment Variables
 
-- `GH_PAT` — GitHub Personal Access Token required by `npm run prebuild` to fetch repository data. Without it, only the first 200 repositories will be processed.
+- `GH_PAT` — GitHub Personal Access Token required by `npm run prebuild` to fetch repository data. Read from the shell, `.env.local` or `.env` (in that order of precedence). Without it, prebuild leaves `data/data.json` unchanged (and fails in CI/on Vercel, so stale data is never deployed).
 
 ## Architecture
 
